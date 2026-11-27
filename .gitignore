@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+work/*
+!work/.gitkeep
+data/*.xlsx
+data/*.csv
