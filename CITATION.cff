@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the accompanying article."
+title: "Adaptive PCEL: code for 'What makes a comfort forecaster ready for model predictive control?'"
+type: software
+license: MIT
+version: 1.0.0
+date-released: 2026-11-26
+authors:
+  - family-names: Teo
+    given-names: Seow Hian
+  - family-names: Wan
+    given-names: Man Pun
+  - family-names: Yang
+    given-names: Shi Yu
+  - family-names: Sreenivasan
+    given-names: Shiva
+  - family-names: Shakya
+    given-names: Pradeep
+  - family-names: Krishnamoorthy
+    given-names: Baskaran
+keywords: [thermal comfort, PMV forecasting, model predictive control, physics-informed machine learning, ensemble learning, online learning]

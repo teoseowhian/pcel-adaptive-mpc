@@ -1,0 +1,89 @@
+{
+  "model_type": "AdaptivePCEL student (distilled)",
+  "feature_columns": [
+    "Cooling_Power",
+    "Flowrate",
+    "CHWR-CHWS",
+    "Offcoil_Temperature",
+    "Return_air_Co2",
+    "Return_air_static_pressure",
+    "Return_air_RH"
+  ],
+  "target_column": "PMV",
+  "sequence_length": 12,
+  "prediction_horizon_min": 5,
+  "onnx_file": "pmv_forecast_student_raw_input.onnx",
+  "physics_lambdas": {
+    "cooling": 0.027985710928066114,
+    "offcoil": 0.6618616368590321,
+    "rh": 0.14200793486554059,
+    "bounds": 0.0015821573721430172
+  },
+  "pcdl_lambdas": [
+    {
+      "cooling": 0.027985710928066114,
+      "offcoil": 0.6618616368590321,
+      "rh": 0.14200793486554059,
+      "bounds": 0.0015821573721430172
+    },
+    {
+      "cooling": 0.21786210918688373,
+      "offcoil": 0.05330756790740554,
+      "rh": 0.7760487101737465,
+      "bounds": 0.0014684272962103685
+    },
+    {
+      "cooling": 1.068489016986893,
+      "offcoil": 0.19912396544687072,
+      "rh": 1.5056890795471543,
+      "bounds": 0.002288450601146466
+    },
+    {
+      "cooling": 0.25515979893619933,
+      "offcoil": 0.18843725097024525,
+      "rh": 1.022684409824949,
+      "bounds": 0.012783827450755444
+    },
+    {
+      "cooling": 0.016480446427978974,
+      "offcoil": 0.12561043700013563,
+      "rh": 0.05342937261279776,
+      "bounds": 0.014618962793704969
+    }
+  ],
+  "regime_edges_W": [
+    1000.0,
+    30000.0
+  ],
+  "bias_rate": 0.1,
+  "page_hinkley": {
+    "delta": 0.005,
+    "threshold": 0.2384185791015625
+  },
+  "fit_feature_min": [
+    10.054,
+    0.00375009,
+    0.6400000000000006,
+    10.11,
+    391.4,
+    -10.25,
+    57.8
+  ],
+  "fit_feature_max": [
+    71976.2,
+    1.8575,
+    17.38,
+    36.11,
+    1372.6,
+    101.031,
+    91.72
+  ],
+  "split": {
+    "fit_until": "2025-07-28 11:40:04",
+    "tune_from": "2025-07-28 11:40:04",
+    "test": [
+      "2025-10-02",
+      "2025-10-08"
+    ]
+  }
+}
