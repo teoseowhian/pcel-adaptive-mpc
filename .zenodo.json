@@ -1,0 +1,14 @@
+{
+  "title": "Adaptive PCEL: code for 'What makes a comfort forecaster ready for model predictive control? Level, response and speed in adaptive physically consistent ensemble learning'",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Teo, Seow Hian"},
+    {"name": "Wan, Man Pun"},
+    {"name": "Yang, Shi Yu"},
+    {"name": "Sreenivasan, Shiva"},
+    {"name": "Shakya, Pradeep"},
+    {"name": "Krishnamoorthy, Baskaran"}
+  ],
+  "keywords": ["thermal comfort", "PMV forecasting", "model predictive control", "physics-informed machine learning", "ensemble learning", "online learning"]
+}
