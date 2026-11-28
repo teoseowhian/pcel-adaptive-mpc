@@ -4,6 +4,7 @@ Blocks of L consecutive windows are resampled within each day, so autocorrelatio
 For each resample the RMSE of every seed is computed on the same resampled windows and averaged over seeds,
 so the interval covers both test-window sampling and training-seed variation. Paired differences use the
 same resample for both models.
+The ablation "Learned-λ pool + online bias" separates the learned penalties from the regime weighting (Table 4).
 """
 import glob, pickle, os, re, json
 import numpy as np, pandas as pd
@@ -43,6 +44,9 @@ for f in sorted(glob.glob(f"{HERE}/common_split*.pkl")):
     d = pickle.load(open(f, "rb")); yd = d["stream_day"]
     for lab, key in pick.items():
         p = np.asarray(d["forecasts"][key]); put(lab, {s: p[yd == s] for s in DAYS})
+    # ablation: learned-lambda pool with the same online bias but equal weights (no regime weighting)
+    p = np.asarray(d["forecasts"]["PCEL equal weights (new PCDL pool)"])
+    put("Learned-λ pool + online bias", online_bias({s: p[yd == s] for s in DAYS}))
 
 n = {s: len(Y[s]) for s in DAYS}
 def resample():
@@ -59,7 +63,9 @@ full = {s: np.arange(n[s]) for s in DAYS}
 models = list(preds)
 pairs = [("PCEL (optimised weights)", "LSTM"), ("PCEL", "PCDL"), ("PCDL", "LSTM"), ("PCEL", "LSTM"), ("PCEL + online bias", "PCEL"), ("Adaptive PCEL", "PCEL + online bias"),
          ("Adaptive PCEL", "LSTM"), ("Distilled network + online bias", "PCEL + online bias"),
-         ("Distilled network + online bias", "Adaptive PCEL"), ("Persistence", "Adaptive PCEL")]
+         ("Distilled network + online bias", "Adaptive PCEL"), ("Persistence", "Adaptive PCEL"),
+         ("PCDL V3", "PCEL"), ("Learned-λ pool + online bias", "PCEL + online bias"),
+         ("Adaptive PCEL", "Learned-λ pool + online bias"), ("Adaptive PCEL", "LSTM + online bias")]
 boot = {m: [] for m in models}; dboot = {p: [] for p in pairs}
 for _ in range(B):
     idx = resample(); r = {m: rmse_seedmean(m, idx) for m in models}
